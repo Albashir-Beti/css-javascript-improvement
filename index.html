@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript ES6 Array Methods</title>
+
+<style>
+    
+ h2{
+        text-align: center;
+ }
+
+body{
+    font-family:'Times New Roman', Times, serif, sans-serif;
+    margin:40px;
+    background:#f4f4f4;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+}
+
+button{
+    margin:5px;
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+pre{
+    background:#222;
+    color:#00ff00;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>JavaScript ES6 Array Methods Demo</h2>
+
+<p>Original Array:</p>
+
+<pre id="original"></pre>
+
+<button onclick="showMap()">map</button>
+
+<button onclick="showFilter()">filter</button>
+
+<button onclick="showReduce()">reduce</button>
+
+<button onclick="showForEach()">forEach</button>
+
+<button onclick="showSplice()">splice</button>
+
+<h3>Output</h3>
+
+<pre id="output"></pre>
+
+</div>
+
+<script>
+
+const numbers = [10,20,30,40,50];
+
+document.getElementById("original").textContent = numbers;
+
+function showMap(){
+
+const result = numbers.map(num=>num*2);
+
+document.getElementById("output").textContent =
+"map(): " + result;
+
+}
+
+function showFilter(){
+
+const result = numbers.filter(num=>num>25);
+
+document.getElementById("output").textContent =
+"filter(): " + result;
+
+}
+
+function showReduce(){
+
+const result = numbers.reduce((sum,num)=>sum+num,0);
+
+document.getElementById("output").textContent =
+"reduce(): " + result;
+
+}
+
+function showForEach(){
+
+let text = "";
+
+numbers.forEach(num=>{
+text += num + "\n";
+});
+
+document.getElementById("output").textContent =
+text;
+
+}
+
+function showSplice(){
+
+let arr = [...numbers];
+
+arr.splice(5,0,100);
+
+document.getElementById("output").textContent =
+"splice(): " + arr;
+
+}
+
+</script>
+
+</body>
+</html>
