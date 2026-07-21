@@ -1,17 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-    <!-- Character encoding -->
+
+    <!-- Character Encoding -->
+    <!-- Allows the browser to display different characters correctly -->
     <meta charset="UTF-8">
 
     <!-- Makes the webpage responsive on mobile devices -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Title displayed on the browser tab -->
     <title>JavaScript ES6 Array Methods</title>
 
     <style>
 
-    /* ===========================
+    /* ===========================================
        BODY STYLING
-    =========================== */
+       Styles the entire webpage
+    =========================================== */
 
     body{
         font-family:'Times New Roman', Times, serif;
@@ -19,214 +26,308 @@
         margin:40px;
     }
 
-    /* ===========================
+    /* ===========================================
        ELEMENT SELECTOR
-    =========================== */
+       Styles all <h2> headings
+    =========================================== */
 
     h2{
         text-align:center;
         color:darkblue;
     }
 
-    /* ===========================
+    /* ===========================================
        CLASS SELECTOR
-    =========================== */
+       Styles the main content container
+    =========================================== */
 
     .container{
-        max-width:800px;
-        margin:auto;
-        background:white;
-        padding:30px;
-        border-radius:20px;
+
+        max-width:800px;      /* Maximum width of the container */
+
+        margin:auto;          /* Centers the container */
+
+        background:white;     /* White background */
+
+        padding:30px;         /* Space inside the container */
+
+        border-radius:20px;   /* Rounded corners */
+
         border:2px solid #333;
+
         box-shadow:0px 5px 15px rgba(0,0,0,.2);
+
     }
 
-    /* ===========================
+    /* ===========================================
        IMAGE STYLING
-    =========================== */
+       Styles the JavaScript logo
+    =========================================== */
 
     img{
+
         display:block;
+
         width:150px;
+
         margin:20px auto;
+
         border-radius:10px;
+
     }
 
+    /* ===========================================
+       CSS GRID LAYOUT
+       Arranges buttons into three equal columns
+    =========================================== */
 
-    /* ===========================
-   CSS GRID
-=========================== */
+    .buttons{
 
-.buttons{
+        display:grid;
 
-    display:grid;
+        grid-template-columns:repeat(3,1fr);
 
-    grid-template-columns:repeat(3,1fr);
+        gap:10px;
 
-    gap:10px;
+        margin:20px 0;
 
-    margin:20px 0;
+    }
 
-}
+    /* ===========================================
+       BUTTON STYLING
+       Styles all buttons
+    =========================================== */
 
-    /* ===========================
-       PRE TAG
-    =========================== */
+    button{
+
+        padding:10px;
+
+        background:steelblue;
+
+        color:white;
+
+        border:none;
+
+        border-radius:8px;
+
+        cursor:pointer;
+
+        font-size:16px;
+
+    }
+
+    /* Changes button color when the mouse hovers */
+
+    button:hover{
+
+        background:rgb(12, 110, 110);
+
+    }
+
+    /* ===========================================
+       PRE TAG STYLING
+       Used to display array output
+    =========================================== */
 
     pre{
+
         background:#222;
+
         color:#30c915;
+
         padding:10px;
+
         border-radius:8px;
+
     }
 
-    /* ===========================
+    /* ===========================================
        ID SELECTOR
-    =========================== */
+       Makes output text bold
+    =========================================== */
 
     #output{
+
         font-weight:bold;
+
     }
 
-    /* ===========================
-       CSS GRID
-    =========================== */
+    /* ===========================================
+       RESPONSIVE DESIGN
+       Tablet View
+    =========================================== */
 
-    .grid-container{
-        display:grid;
-        grid-template-columns:repeat(2,1fr);
-        gap:10px;
-        margin-top:20px;
+    @media (max-width:768px){
+
+        body{
+
+            margin:20px;
+
+        }
+
+        .container{
+
+            padding:20px;
+
+        }
+
+        /* Buttons change from 3 columns to 2 columns */
+
+        .buttons{
+
+            grid-template-columns:repeat(2,1fr);
+
+        }
+
+        img{
+
+            width:120px;
+
+        }
+
+        button{
+
+            font-size:15px;
+
+        }
+
     }
 
-    .grid-item{
-        background:rgb(12, 164, 83);
-        padding:15px;
-        text-align:center;
-        border-radius:8px;
+    /* ===========================================
+       RESPONSIVE DESIGN
+       Mobile View
+    =========================================== */
+
+    @media (max-width:600px){
+
+        body{
+
+            margin:10px;
+
+        }
+
+        .container{
+
+            padding:15px;
+
+        }
+
+        /* Buttons appear one below another */
+
+        .buttons{
+
+            grid-template-columns:1fr;
+
+        }
+
+        button{
+
+            width:100%;
+
+            font-size:16px;
+
+        }
+
+        img{
+
+            width:100px;
+
+        }
+
+        h2{
+
+            font-size:24px;
+
+        }
+
+        h3{
+
+            text-align:center;
+
+        }
+
+        /* Allows scrolling if the output is too wide */
+
+        pre{
+
+            font-size:14px;
+
+            overflow-x:auto;
+
+        }
+
     }
 
-    /* ===========================
-   RESPONSIVE DESIGN
-=========================== */
-
-/* Tablets */
-@media (max-width:768px){
-
-    body{
-        margin:20px;
-    }
-
-    .container{
-        padding:20px;
-    }
-
-    .buttons{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    img{
-        width:120px;
-    }
-
-    button{
-        font-size:15px;
-        padding:10px;
-    }
-
-}
-
-/* Mobile Phones */
-@media (max-width:600px){
-
-    body{
-        margin:10px;
-    }
-
-    .container{
-        padding:15px;
-    }
-
-    .buttons{
-        grid-template-columns:1fr;
-    }
-
-    button{
-        width:100%;
-        font-size:16px;
-    }
-
-    img{
-        width:100px;
-    }
-
-    h2{
-        font-size:24px;
-    }
-
-    h3{
-        text-align:center;
-    }
-
-    pre{
-        font-size:14px;
-        overflow-x:auto;
-    }
-
-}
     </style>
 
 </head>
 
 <body>
 
-    <!-- Main container -->
+    <!-- Main container that holds the webpage content -->
+
     <div class="container">
+
+        <!-- Main heading -->
 
         <h2>JavaScript ES6 Array Methods Demo</h2>
 
         <p>Original Array:</p>
 
         <!-- Displays the original array -->
+
         <pre id="original"></pre>
 
-        
-        <!-- Put javascript.png inside the same folder -->
-     <img src="javascript.png" alt="JavaScript Logo">
+        <!-- JavaScript Logo -->
 
-        <!-- Flexbox container for buttons -->
+        <img src="javascript.png" alt="JavaScript Logo">
+
+        <!-- Grid container that holds all the buttons -->
+
         <div class="buttons">
 
+            <!-- Calls showMap() when clicked -->
             <button onclick="showMap()">Map</button>
 
+            <!-- Calls showFilter() -->
             <button onclick="showFilter()">Filter</button>
 
+            <!-- Calls showReduce() -->
             <button onclick="showReduce()">Reduce</button>
 
+            <!-- Calls showForEach() -->
             <button onclick="showForEach()">ForEach</button>
 
+            <!-- Calls showSplice() -->
             <button onclick="showSplice()">Splice</button>
 
         </div>
 
         <h3>Output</h3>
 
-        <!-- Output will appear here -->
-        <pre id="output"></pre>
+        <!-- Displays the result of each array method -->
 
+        <pre id="output"></pre>
 
     </div>
 
 <script>
 
-    // Original Array
+    // ===========================================
+    // Create the original array
+    // ===========================================
+
     const numbers = [10,20,30,40,50];
 
-    // Display original array
+    // Display the original array on the webpage
+
     document.getElementById("original").textContent = numbers;
 
+    // ===========================================
     // map()
+    // Creates a new array by multiplying each number by 2
+    // ===========================================
+
     function showMap(){
 
         const result = numbers.map(num => num * 2);
@@ -236,7 +337,11 @@
 
     }
 
+    // ===========================================
     // filter()
+    // Returns only numbers greater than 25
+    // ===========================================
+
     function showFilter(){
 
         const result = numbers.filter(num => num > 25);
@@ -246,7 +351,11 @@
 
     }
 
+    // ===========================================
     // reduce()
+    // Adds all numbers together and returns a single value
+    // ===========================================
+
     function showReduce(){
 
         const result = numbers.reduce((sum,num)=>sum+num,0);
@@ -256,7 +365,11 @@
 
     }
 
+    // ===========================================
     // forEach()
+    // Loops through every element in the array
+    // ===========================================
+
     function showForEach(){
 
         let text = "";
@@ -271,13 +384,20 @@
 
     }
 
+    // ===========================================
     // splice()
+    // Creates a copy of the array and replaces
+    // the third element with 100
+    // ===========================================
+
     function showSplice(){
 
-        // Create a copy using the spread operator
+        // Create a copy using the spread operator (...)
+
         let arr = [...numbers];
 
-        // Replace the third element with 100
+        // Replace one element starting at index 2
+
         arr.splice(2,1,100);
 
         document.getElementById("output").textContent =
